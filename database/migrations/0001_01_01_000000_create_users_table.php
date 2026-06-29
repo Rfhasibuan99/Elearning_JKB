@@ -15,8 +15,15 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
+            $table->enum('role', ['admin', 'dosen', 'mahasiswa'])->default('mahasiswa');
+
+            $table->unsignedBigInteger('mahasiswa_id')->nullable();
+            $table->unsignedBigInteger('dosen_id')->nullable();
+            $table->unsignedBigInteger('admin_id')->nullable();
+
+            $table->enum('status', ['verify', 'active', 'inactive']);
+            $table->text('gambar')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });
