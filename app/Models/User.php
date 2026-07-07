@@ -41,7 +41,7 @@ public function mahasiswa() {
 
     public function dosen()
     {
-        return $this->belongsTo(DosenModel::class, 'dosen_id', 'id_dosen');
+        return $this->hasOne(DosenModel::class, 'user_id', 'id');
     }
 
     public function verifikasi()

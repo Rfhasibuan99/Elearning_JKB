@@ -37,10 +37,10 @@
         @php
             $prodiData = [
                 ['name' => 'Teknik Informatika', 'code' => 'Teknik Informatika', 'img' => 'Ti.png', 'level' => 'Diploma Tiga', 'desc' => 'Software development & programming.', 'years' => [2024, 2025]],
-                ['name' => 'Teknologi Rekayasa Perangkat Lunak', 'code' => 'TRPL', 'img' => 'trpl.png', 'level' => 'Diploma Empat', 'desc' => 'Advanced software engineering & architecture.', 'years' => [2024, 2025]],
-                ['name' => 'Rekayasa Keamanan Siber', 'code' => 'RKS', 'img' => 'rks.png', 'level' => 'Diploma Empat', 'desc' => 'Cyber security & data encryption.', 'years' => [2024, 2025]],
-                ['name' => 'Teknik Rekayasa Multimedia', 'code' => 'TRM', 'img' => 'trm.png', 'level' => 'Diploma Empat', 'desc' => 'Creative design & multimedia tech.', 'years' => [2024, 2025]],
-                ['name' => 'Akuntansi Lembaga Keuangan Syariah', 'code' => 'ALKS', 'img' => 'alks.png', 'level' => 'Diploma Empat', 'desc' => 'Sharia financial governance.', 'years' => [2024, 2025]]
+                ['name' => 'Teknik Rekayasa Perangkat Lunak', 'code' => 'Teknik Rekayasa Perangkat Lunak', 'img' => 'trpl.png', 'level' => 'Diploma Empat', 'desc' => 'Advanced software engineering & architecture.', 'years' => [2024, 2025]],
+                ['name' => 'Rekayasa Keamanan Siber', 'code' => 'Rekayasa Keamanan Siber', 'img' => 'rks.png', 'level' => 'Diploma Empat', 'desc' => 'Cyber security & data encryption.', 'years' => [2024, 2025]],
+                ['name' => 'Teknik Rekayasa Multimedia', 'code' => 'Teknik Rekayasa Multimedia', 'img' => 'trm.png', 'level' => 'Diploma Empat', 'desc' => 'Creative design & multimedia tech.', 'years' => [2024, 2025]],
+                ['name' => 'Akuntansi Lembaga Keuangan Syariah', 'code' => 'Akuntansi Lembaga Keuangan Syariah', 'img' => 'alks.png', 'level' => 'Diploma Empat', 'desc' => 'Sharia financial governance.', 'years' => [2024, 2025]]
             ];
         @endphp
 
@@ -96,4 +96,3 @@
     });
 </script>
 @endsection
-

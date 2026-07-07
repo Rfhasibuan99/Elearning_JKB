@@ -14,9 +14,9 @@ class ProfilController extends Controller
     {
         /** @var User $user */
         $user = Auth::user();
-        $user->load(['mahasiswa', 'dosen']);
+        $user->load(['mahasiswa', 'dosen', ]);
 
-        return view('profil', compact('user'));
+        return view('Admin.profil', compact('user'));
     }
     public function updatePassword(Request $request)
 {

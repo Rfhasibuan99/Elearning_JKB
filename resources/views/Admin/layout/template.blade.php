@@ -7,7 +7,8 @@
     
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="shortcut icon" href="{{ asset('images/jkb.png') }}" type="image/x-icon">
+    <link rel="icon" type="image/png" href="{{ asset('images/jkb.png') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/jkb.png') }}">
 
     <style>
         :root {
@@ -32,7 +33,8 @@
             height: var(--header-height);
             background-color: var(--bg-header);
             color: white;
-            z-index: 3000 !important;
+            /* PERBAIKAN: Menurunkan z-index agar berada di bawah modal Bootstrap (1050) */
+            z-index: 1020 !important;
             display: flex;
             align-items: center;
             padding: 0 25px;
@@ -45,7 +47,8 @@
             width: var(--sidebar-width);
             height: calc(100vh - var(--header-height));
             background-color: var(--bg-sidebar) !important;
-            z-index: 2500 !important;
+            /* PERBAIKAN: Menurunkan z-index agar berada di bawah top-header namun di atas konten */
+            z-index: 1010 !important;
             overflow-y: auto;
             opacity: 1 !important;
             visibility: visible !important;

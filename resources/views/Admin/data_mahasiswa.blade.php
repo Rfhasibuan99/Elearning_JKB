@@ -47,7 +47,7 @@
                     <tbody>
                         @foreach($mahasiswas as $index => $mhs)
                         @php
-                            $akunMhs = \App\Models\User::where('mahasiswa_id', $mhs->id_mahasiswa)->first();
+                            $akunMhs = \App\Models\User::where('email', $mhs->email)->first();
                         @endphp
                         <tr>
                             <td class="text-center text-muted small">{{ $index + 1 }}</td>
@@ -102,7 +102,6 @@
     @empty
     <div class="text-center py-5">
         <i class="bi bi-person-exclamation display-1 text-muted"></i>
-
         <p class="mt-3 text-secondary">Tidak ada data mahasiswa untuk angkatan ini.</p>
     </div>
     @endforelse
@@ -129,8 +128,7 @@
     }
 </style>
 
-{{-- Modal Buat Akun Mahasiswa --}}
-<div class="modal fade" id="modalAkunMhs" tabindex="-1" aria-labelledby="modalAkunMhsLabel" aria-hidden="true">
+<div class="modal fade" id="modalAkunMhs" tabindex="-1" aria-labelledby="modalAkunMhsLabel" aria-hidden="true" data-bs-backdrop="true" data-bs-focus="true">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content border-0 shadow-lg rounded-4">
             <div class="modal-header border-0" style="background-color: #003366;">
@@ -160,8 +158,7 @@
                         </label>
                         <div class="input-group">
                             <span class="input-group-text bg-light"><i class="bi bi-envelope text-muted"></i></span>
-                            <input type="email" name="email" id="modal-email-mhs"
-                                class="form-control" placeholder="contoh: nama@email.com" required>
+                            <input type="email" name="email" id="modal-email-mhs" class="form-control" placeholder="contoh: nama@email.com" required>
                         </div>
                         <small class="text-muted">Email ini akan digunakan untuk login.</small>
                     </div>
@@ -178,19 +175,25 @@
 </div>
 
 <script>
-    var modalAkunMhs = document.getElementById('modalAkunMhs');
-    modalAkunMhs.addEventListener('show.bs.modal', function(event) {
-        var button = event.relatedTarget;
-        var id     = button.getAttribute('data-id');
-        var nama   = button.getAttribute('data-nama');
-        var nim    = button.getAttribute('data-nim');
+    document.addEventListener("DOMContentLoaded", function() {
+        var modalElement = document.getElementById('modalAkunMhs');
+        var bodyElement = document.body;
+        
+        modalElement.addEventListener('show.bs.modal', function(event) {
+            var button = event.relatedTarget;
+            var id     = button.getAttribute('data-id');
+            var nama   = button.getAttribute('data-nama');
+            var nim    = button.getAttribute('data-nim');
 
-        document.getElementById('modal-nama-mhs').value = nama;
-        document.getElementById('modal-nim-mhs').value  = nim;
-        document.getElementById('modal-email-mhs').value = '';
+            document.getElementById('modal-nama-mhs').value = nama;
+            document.getElementById('modal-nim-mhs').value  = nim;
+            document.getElementById('modal-email-mhs').value = '';
 
-        var form = document.getElementById('formAkunMhs');
-        form.action = '/admin/mahasiswa/buat-akun/' + id;
+            var form = document.getElementById('formAkunMhs');
+            form.action = '/admin/mahasiswa/buat-akun/' + id;
+            
+            bodyElement.appendChild(modalElement);
+        });
     });
 </script>
-@endsection
+@endsection

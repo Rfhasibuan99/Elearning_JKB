@@ -9,7 +9,7 @@
             <h5 class="fw-bold text-dark mb-0"><i class="bi bi-calendar-plus me-2 text-primary"></i>Tambah Jadwal Baru</h5>
         </div>
         <div class="card-body p-4">
-            <form action="{{ route('Jadwal.simpan') }}" method="POST">
+            <form action="{{ route('Admin.Jadwal.simpan') }}" method="POST">
                 @csrf
                 <div class="row">
                     <div class="col-md-6 mb-3">
@@ -74,7 +74,7 @@
                 </div>
 
                 <div class="d-flex justify-content-end gap-2 mt-4 border-top pt-3">
-                    <a href="{{ route('Jadwal.index') }}" class="btn btn-light border px-4">Batal</a>
+                    <a href="{{ route('Admin.Jadwal.index') }}" class="btn btn-light border px-4">Batal</a>
                     <button type="submit" class="btn btn-primary px-4 shadow-sm">Simpan Jadwal</button>
                 </div>
             </form>

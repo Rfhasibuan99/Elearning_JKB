@@ -18,7 +18,7 @@
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
         @forelse($dosen as $dsn)
             @php
-                $akunDosen = \App\Models\User::where('dosen_id', $dsn->id_dosen)->first();
+                $akunDosen = \App\Models\User::where('id', $dsn->user_id)->first();
             @endphp
             <div class="col">
                 <div class="card h-100 border-0 shadow-sm rounded-3 text-center overflow-hidden">
@@ -112,19 +112,25 @@
 </div>
 
 <script>
-    var modalAkunDosen = document.getElementById('modalAkunDosen');
-    modalAkunDosen.addEventListener('show.bs.modal', function(event) {
-        var button = event.relatedTarget;
-        var id = button.getAttribute('data-id');
-        var nama = button.getAttribute('data-nama');
-        var nidn = button.getAttribute('data-nidn');
+    document.addEventListener("DOMContentLoaded", function() {
+        var modalElement = document.getElementById('modalAkunDosen');
+        var bodyElement = document.body;
 
-        document.getElementById('modal-nama-dosen').value = nama;
-        document.getElementById('modal-nidn-dosen').value = nidn;
-        document.getElementById('modal-email-dosen').value = '';
+        modalElement.addEventListener('show.bs.modal', function(event) {
+            var button = event.relatedTarget;
+            var id = button.getAttribute('data-id');
+            var nama = button.getAttribute('data-nama');
+            var nidn = button.getAttribute('data-nidn');
 
-        var form = document.getElementById('formAkunDosen');
-        form.action = '/admin/dosen/buat-akun/' + id;
+            document.getElementById('modal-nama-dosen').value = nama;
+            document.getElementById('modal-nidn-dosen').value = nidn;
+            document.getElementById('modal-email-dosen').value = '';
+
+            var form = document.getElementById('formAkunDosen');
+            form.action = '/admin/dosen/buat-akun/' + id;
+
+            bodyElement.appendChild(modalElement);
+        });
     });
 </script>
 @endsection
